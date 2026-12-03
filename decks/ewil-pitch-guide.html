@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Build Your 5-Minute Pitch: Deck + Script (EWIL Fall 2026)</title>
+<style>
+  :root {
+    --ink: #14161f; --muted: #555b6e; --line: #e3e5ec; --bg: #f6f6f9;
+    --red: #d7262e; --red-soft: #fdecec; --navy: #1d2a4d; --amber: #9a5b00; --amber-soft: #fff4e0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--ink); font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; line-height: 1.5; }
+  a { color: var(--red); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 20px 16px 48px; }
+  header.top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; flex-wrap: wrap; }
+  .brand { font-size: 12px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red); }
+  .brand span { color: var(--muted); font-weight: 600; letter-spacing: 1px; }
+  .controls { display: flex; gap: 8px; align-items: center; }
+  button { font: inherit; font-size: 13px; border: 1px solid var(--line); background: #fff; color: var(--ink); border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  button:hover, button:focus-visible { border-color: var(--red); outline: none; }
+  .counter { font-size: 13px; color: var(--muted); min-width: 52px; text-align: center; }
+
+  .stage { background: #fff; border: 1px solid var(--line); border-radius: 12px; box-shadow: 0 4px 24px rgba(20,22,31,.06); aspect-ratio: 16 / 9; position: relative; overflow: hidden; }
+  .slide { display: none; position: absolute; inset: 0; padding: 40px 52px 34px; flex-direction: column; }
+  .slide.active { display: flex; }
+  .slide::after { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 6px; background: var(--red); }
+  .eyebrow { font-size: 11px; letter-spacing: 3px; text-transform: uppercase; color: var(--red); font-weight: 700; margin-bottom: 8px; }
+  h2 { font-size: 27px; line-height: 1.2; color: var(--navy); margin-bottom: 16px; }
+  h1 { font-size: 42px; line-height: 1.1; color: var(--navy); margin-bottom: 14px; }
+  .lead { font-size: 17px; color: var(--muted); max-width: 720px; }
+  ul.points { list-style: none; display: grid; gap: 9px; }
+  ul.points li { font-size: 15px; padding-left: 20px; position: relative; }
+  ul.points li::before { content: ""; position: absolute; left: 0; top: 9px; width: 8px; height: 8px; border-radius: 2px; background: var(--red); }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .card { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; background: #fff; }
+  .card h3 { font-size: 13px; text-transform: uppercase; letter-spacing: 1px; color: var(--red); margin-bottom: 6px; }
+  .card p, .card li { font-size: 13.5px; color: var(--ink); }
+  .card ul { padding-left: 18px; display: grid; gap: 4px; }
+  .card.soft { background: var(--red-soft); border-color: #f6c9cb; }
+  .card.amber { background: var(--amber-soft); border-color: #f3d9a8; }
+  .card.amber h3 { color: var(--amber); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 5px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 11px; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); }
+  td.t { white-space: nowrap; color: var(--red); font-weight: 600; }
+  td.n { color: var(--muted); width: 22px; }
+  .big { font-size: 40px; font-weight: 800; color: var(--red); line-height: 1; }
+  .stat { display: flex; flex-direction: column; gap: 4px; }
+  .stat span { font-size: 13px; color: var(--muted); }
+  .foot { margin-top: auto; padding-top: 10px; font-size: 11.5px; color: var(--muted); }
+  .linkbtn { display: inline-block; margin-top: 8px; font-size: 13px; font-weight: 600; text-decoration: none; border: 1px solid var(--red); border-radius: 6px; padding: 5px 10px; }
+  .linkbtn:hover { background: var(--red-soft); }
+  .check li { list-style: none; font-size: 15px; padding-left: 28px; position: relative; margin-bottom: 8px; }
+  .check li::before { content: ""; position: absolute; left: 0; top: 3px; width: 16px; height: 16px; border: 2px solid var(--red); border-radius: 3px; }
+  .check { columns: 2; column-gap: 28px; }
+
+  .dots { display: flex; gap: 6px; justify-content: center; margin-top: 14px; flex-wrap: wrap; }
+  .dots button { width: 10px; height: 10px; padding: 0; border-radius: 50%; background: #d4d6de; border: none; }
+  .dots button[aria-current="true"] { background: var(--red); }
+  .hint { text-align: center; font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+  /* All-slides (text) view: every slide stacked, good for screen readers, printing and phones */
+  body.all .stage { aspect-ratio: auto; overflow: visible; background: transparent; border: none; box-shadow: none; }
+  body.all .slide { display: flex; position: relative; inset: auto; background: #fff; border: 1px solid var(--line); border-radius: 12px; margin-bottom: 16px; }
+  body.all .dots, body.all .hint, body.all #prev, body.all #next, body.all .counter { display: none; }
+  @media (max-width: 760px) {
+    .stage { aspect-ratio: auto; }
+    .slide { position: relative; padding: 26px 22px 22px; }
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+    .check { columns: 1; }
+    h1 { font-size: 30px; } h2 { font-size: 22px; }
+  }
+  @media print { body.all header.top { display: none; } .slide { break-inside: avoid; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">Seneca HELIX · EWIL <span>Coaching Group · Ed · Fall 2026</span></div>
+    <div class="controls">
+      <button id="prev" aria-label="Previous slide">&larr; Prev</button>
+      <span class="counter" id="counter" aria-live="polite">1 / 12</span>
+      <button id="next" aria-label="Next slide">Next &rarr;</button>
+      <button id="mode" aria-pressed="false">All slides on one page</button>
+    </div>
+  </header>
+
+  <main class="stage" id="stage">
+
+    <section class="slide active" aria-label="Slide 1: Title">
+      <div class="eyebrow">Reference guide · for next week</div>
+      <h1>Build your 5-minute pitch:<br>deck + script</h1>
+      <p class="lead">Use this to build your own deck and word-for-word script before next week's session. Built from what came up again and again in our sessions on Sep 24, Oct 8, Nov 5 and Nov 19, plus two worked examples you can copy from.</p>
+      <div class="grid3" style="margin-top:26px">
+        <div class="stat"><div class="big">5 min</div><span>pitch, then about 3 min of Q&amp;A</span></div>
+        <div class="stat"><div class="big">~650</div><span>spoken words (about 130 words a minute)</span></div>
+        <div class="stat"><div class="big">4–10</div><span>slides: fewer, clearer slides beat many busy ones</span></div>
+      </div>
+      <p class="foot">Use the arrow keys or the Next button. "All slides on one page" turns this into one readable page (for screen readers, phones and printing).</p>
+    </section>
+
+    <section class="slide" aria-label="Slide 2: What to bring next week">
+      <div class="eyebrow">Your homework</div>
+      <h2>What to bring next week</h2>
+      <div class="grid3">
+        <div class="card soft"><h3>1 · Your deck</h3><p>A PDF or a share link, 4 to 10 slides, following the outline on slide 4. Canva, Google Slides or PowerPoint all work.</p></div>
+        <div class="card soft"><h3>2 · Your script</h3><p>Every word you will say, written out, with a time mark for each slide (for example, "Slide 2 · 0:45–1:15"). Aim for about 650 words.</p></div>
+        <div class="card soft"><h3>3 · Pitch it live</h3><p>5 minutes, timed, then questions. Practise out loud at least three times before the session.</p></div>
+      </div>
+      <p class="lead" style="margin-top:22px;font-size:15px">Send your deck and script to Ed on WhatsApp or by email <strong>before</strong> the session, so there's time for written feedback. Not ready yet? Send what you have. A rough draft gets feedback; nothing gets nothing.</p>
+    </section>
+
+    <section class="slide" aria-label="Slide 3: What we kept coming back to">
+      <div class="eyebrow">Lessons from our sessions</div>
+      <h2>What we kept coming back to</h2>
+      <div class="grid2">
+        <div class="card"><h3>One problem, one customer</h3><p>Name one painful problem and one specific customer, not "everyone." Several of you narrowed down this term, and every deck got sharper for it.</p></div>
+        <div class="card"><h3>Pitch before you build</h3><p>Get three real customers to say yes, ideally with a small deposit or a signed letter of intent, before you spend months building.</p></div>
+        <div class="card"><h3>Founder–market fit</h3><p>Why are <em>you</em> the person to solve this? Your story, skills and access go in the deck, not just the idea.</p></div>
+        <div class="card"><h3>A defensible niche</h3><p>A broad platform is easy for big companies to copy. A specific niche you understand better than anyone is not.</p></div>
+        <div class="card"><h3>Talk to people directly</h3><p>Communities, events, cafés, introductions, professors, WhatsApp and LinkedIn. Conversations beat surveys.</p></div>
+        <div class="card"><h3>Evidence over adjectives</h3><p>A real quote, a real number, a real story from a conversation is worth more than "innovative" or "seamless."</p></div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 4: The 10-slide outline with timing">
+      <div class="eyebrow">The skeleton</div>
+      <h2>A 10-slide outline, with a time budget</h2>
+      <table>
+        <thead><tr><th></th><th>Slide</th><th>The question it answers</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td class="n">1</td><td><strong>Hook + problem</strong></td><td>What hurts, and how do we know? Open with a story or a striking fact.</td><td class="t">0:00–0:45</td></tr>
+          <tr><td class="n">2</td><td><strong>Customer</strong></td><td>Who exactly feels this pain, and how do they cope today?</td><td class="t">0:45–1:15</td></tr>
+          <tr><td class="n">3</td><td><strong>Solution / demo</strong></td><td>What do you do, in one sentence? Show it: a screenshot, prototype or simple flow.</td><td class="t">1:15–2:00</td></tr>
+          <tr><td class="n">4</td><td><strong>Why now + market</strong></td><td>Why is this possible or urgent now? How big is it (TAM, SAM, SOM, each with a source)?</td><td class="t">2:00–2:30</td></tr>
+          <tr><td class="n">5</td><td><strong>Alternatives</strong></td><td>What do people use instead today, and why will they switch to you?</td><td class="t">2:30–2:55</td></tr>
+          <tr><td class="n">6</td><td><strong>Business model</strong></td><td>Who pays, how much, and how often?</td><td class="t">2:55–3:20</td></tr>
+          <tr><td class="n">7</td><td><strong>Validation</strong></td><td>Who have you talked to? What did they say or do? Interviews, sign-ups, deposits.</td><td class="t">3:20–3:50</td></tr>
+          <tr><td class="n">8</td><td><strong>Team</strong></td><td>Why you? What gap are you still looking to fill?</td><td class="t">3:50–4:15</td></tr>
+          <tr><td class="n">9</td><td><strong>Next 90 days</strong></td><td>Two or three milestones you will hit next.</td><td class="t">4:15–4:40</td></tr>
+          <tr><td class="n">10</td><td><strong>The ask</strong></td><td>What exactly do you need: intros, testers, a co-founder, funding? End on it.</td><td class="t">4:40–5:00</td></tr>
+        </tbody>
+      </table>
+      <p class="foot">Early stage with little proof yet? A 4-slide version works too: <strong>Problem · Solution · Use case + evidence · Business + ask</strong> (see Chao's example on slide 6).</p>
+    </section>
+
+    <section class="slide" aria-label="Slide 5: Example A, Ed's 5-minute pitch">
+      <div class="eyebrow">Worked example A</div>
+      <h2>Ed's 5-minute investor pitch (LILA by VCycene)</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3>What to borrow</h3>
+          <ul>
+            <li><strong>Opens with proof.</strong> Slide 1 puts four traction numbers on screen before anything else.</li>
+            <li><strong>Team comes early</strong>, to earn trust before asking you to care about the problem.</li>
+            <li><strong>The problem has sources</strong>: every statistic carries a citation on the slide.</li>
+            <li><strong>Explains the product with a picture you remember</strong>: "a pet that eats daily, and two weeks later it poops fertilizer."</li>
+            <li><strong>Stacks evidence</strong>: lab certification, patents, papers, pilots.</li>
+            <li><strong>Ends on a specific ask</strong>: an amount, and what it pays for.</li>
+          </ul>
+        </div>
+        <div class="card amber">
+          <h3>Watch it like this</h3>
+          <p>The deck has 23 pages: about 16 make up the 5-minute talk and the rest is a backup appendix for Q&amp;A. That is a good habit: keep detail <em>behind</em> the pitch, not in it.</p>
+          <p style="margin-top:8px">You're at an earlier stage, so you won't have patents or revenue yet. Copy the <em>structure</em> and the habits, not the numbers.</p>
+          <a class="linkbtn" href="https://www.canva.com/design/DAG3bA_CaH8/rGSce4NYdiLmM_y1YNNjAA/view?utm_content=DAG3bA_CaH8&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=recording_view" target="_blank" rel="noopener">Watch Ed's 5-min demo (Canva) ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 6: Example B, Chao's 4-slide deck and script">
+      <div class="eyebrow">Worked example B · from our group</div>
+      <h2>Chao's 4-slide deck + script: "Tell AI something to help people"</h2>
+      <div class="grid2">
+        <div class="card">
+          <h3>What to borrow</h3>
+          <ul>
+            <li><strong>A real moment as the hook</strong>: an 8-year-old finds a game code and says, "Let's tell AI, so other kids know this key!" A story pulls people in faster than a statistic.</li>
+            <li><strong>A 3-step solution anyone can repeat</strong>: Publish → Subscribe → AI Broker.</li>
+            <li><strong>A script written for the ear</strong>: simple English, about 390 words, a time stamp for every slide, and a word count for each section.</li>
+            <li><strong>Use cases make the idea concrete</strong>: a forgotten laptop, closing-time food deals, a used laptop sale.</li>
+          </ul>
+          <a class="linkbtn" href="https://github.com/ouut/Ewil_fall_2026/blob/main/final/ewil_pitch_deck_4slides.pptx.pdf" target="_blank" rel="noopener">Chao's deck ↗</a>
+          <a class="linkbtn" href="https://github.com/ouut/Ewil_fall_2026/blob/main/final/EWIL%20Pitch%20Deck%20Script.pdf" target="_blank" rel="noopener">Chao's script ↗</a>
+        </div>
+        <div class="card amber">
+          <h3>Taking a 4-slide deck to the next level</h3>
+          <p>These apply to all of us, and are what judges ask first:</p>
+          <ul style="margin-top:6px">
+            <li><strong>Pick one beachhead.</strong> Out of 11 use cases, which one comes first, and who pays for it?</li>
+            <li><strong>Add one evidence slide</strong>: what real people said or did when you showed it to them.</li>
+            <li><strong>Name the alternatives</strong> people use today (group chats, Marketplace, search) and why they'd switch.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 7: How to write the script">
+      <div class="eyebrow">The script</div>
+      <h2>Write for the ear, not the eye</h2>
+      <div class="grid2">
+        <ul class="points">
+          <li><strong>Short sentences.</strong> One idea per sentence. If you need a breath in the middle, split it.</li>
+          <li><strong>Budget the words</strong> at about 130 a minute: 5 minutes is roughly 650 words. Give each slide its share (slide 4 shows the timing).</li>
+          <li><strong>Story → number → so what.</strong> A person, then a fact, then why it matters.</li>
+          <li><strong>Use your customer's own words.</strong> Quote someone you interviewed.</li>
+        </ul>
+        <ul class="points">
+          <li><strong>Say what's on screen.</strong> "This chart shows…" Your pitch should make sense with eyes closed, which helps everyone in the room and anyone listening on a call.</li>
+          <li><strong>Read it aloud with a timer.</strong> Cut until you finish at 4:45, leaving room to breathe.</li>
+          <li><strong>Open strong, close strong.</strong> Memorise the first 2 sentences and the last 2 word for word.</li>
+          <li><strong>End on the ask,</strong> then "Thank you." Don't trail off.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 8: Slide design rules">
+      <div class="eyebrow">The slides</div>
+      <h2>Six rules for slides people remember</h2>
+      <div class="grid3">
+        <div class="card"><h3>Headline = the point</h3><p>Write each title as a full sentence: "Busy parents waste 40 minutes deciding what to cook," not "Problem."</p></div>
+        <div class="card"><h3>One message per slide</h3><p>If a slide makes two points, it should be two slides, or one of the points is cut.</p></div>
+        <div class="card"><h3>~30 words max</h3><p>The detail lives in your script. The slide is the backdrop, not the speech.</p></div>
+        <div class="card"><h3>Every number has a source</h3><p>Put a small citation under it. Where did it come from, and when?</p></div>
+        <div class="card amber"><h3>Don't invent numbers</h3><p>Not tested yet? Label it honestly: "To validate: 3 of 5 owners will pay $20/month." Judges respect that far more than a made-up figure.</p></div>
+        <div class="card"><h3>Faces + contact</h3><p>Your photo and name on the team slide; your email or LinkedIn on the last slide.</p></div>
+      </div>
+    </section>
+
+    <section class="slide" aria-label="Slide 9: Q and A prep">
+      <div class="eyebrow">Q&amp;A prep</div>
+      <h2>Have a one-line answer to each of these</h2>
+      <div class="grid2">
+        <ul class="points">
+          <li>Who is your first paying customer, specifically?</li>
+          <li>How many potential customers have you talked to? What surprised you?</li>
+          <li>What do they use today, and why would they switch?</li>
+          <li>How do you make money, and how much will one customer pay?</li>
+        </ul>
+        <ul class="points">
+          <li>Why you? What do you know that others don't?</li>
+          <li>What's the biggest risk, and how will you test it?</li>
+          <li>What will you have done in the next 90 days?</li>
+          <li>What do you need from the people in this room?</li>
+        </ul>
+      </div>
+      <p class="foot">Tip: if a question stumps you in practice, that answer belongs in your deck, or in a backup slide.</p>
+    </section>
+
+    <section class="slide" aria-label="Slide 10: Pre-send checklist">
+      <div class="eyebrow">Before you send it</div>
+      <h2>Checklist</h2>
+      <ul class="check">
+        <li>I can say the problem in one sentence.</li>
+        <li>I name one specific first customer.</li>
+        <li>At least one real quote or number from a conversation.</li>
+        <li>I say who pays, and roughly how much.</li>
+        <li>Today's alternatives are named.</li>
+        <li>Every number has a source, or is labelled "to validate."</li>
+        <li>My ask is specific.</li>
+        <li>Script read out loud with a timer: under 5:00.</li>
+        <li>The slides make sense without me, and my words make sense without the slides.</li>
+        <li>Sent to Ed before the session.</li>
+      </ul>
+    </section>
+
+    <section class="slide" aria-label="Slide 11: Your next proof point">
+      <div class="eyebrow">Keep going</div>
+      <h2>The deck is a snapshot of your validation, so keep validating</h2>
+      <div class="grid3">
+        <div class="card"><h3>This week</h3><p>Talk to 3 more potential customers. Write down their exact words. Put the best quote in your deck.</p></div>
+        <div class="card"><h3>Ask for something</h3><p>A sign-up, a waitlist spot, a pilot, a letter of intent or a small deposit. Commitment is the strongest evidence you can show.</p></div>
+        <div class="card"><h3>Use each other</h3><p>Pitch to someone in this group before next week. Swap decks on WhatsApp. Give one piece of honest feedback each.</p></div>
+      </div>
+      <p class="lead" style="margin-top:20px;font-size:15px">Stuck on a slide? Post the question in the group or message Ed directly. Rough is fine, silence isn't.</p>
+    </section>
+
+    <section class="slide" aria-label="Slide 12: Links">
+      <div class="eyebrow">Links</div>
+      <h2>Everything in one place</h2>
+      <ul class="points">
+        <li><a href="https://www.canva.com/design/DAG3bA_CaH8/rGSce4NYdiLmM_y1YNNjAA/view?utm_content=DAG3bA_CaH8&amp;utm_campaign=designshare&amp;utm_medium=link&amp;utm_source=recording_view" target="_blank" rel="noopener">Ed's 5-minute demo pitch (Canva)</a></li>
+        <li><a href="https://github.com/ouut/Ewil_fall_2026/blob/main/final/ewil_pitch_deck_4slides.pptx.pdf" target="_blank" rel="noopener">Chao's 4-slide deck (PDF)</a></li>
+        <li><a href="https://github.com/ouut/Ewil_fall_2026/blob/main/final/EWIL%20Pitch%20Deck%20Script.pdf" target="_blank" rel="noopener">Chao's pitch script (PDF)</a></li>
+        <li>This guide: <a href="https://huayi-gao-vcycene.github.io/helix-ai-adoption/decks/ewil-pitch-guide.html">huayi-gao-vcycene.github.io/helix-ai-adoption/decks/ewil-pitch-guide.html</a></li>
+      </ul>
+      <p class="lead" style="margin-top:22px">Bring your deck and script next week. See you there.<br><strong style="color:var(--navy)">Ed (Huayi Gao)</strong>, EWIL coach</p>
+    </section>
+
+  </main>
+
+  <nav class="dots" id="dots" aria-label="Slides"></nav>
+  <p class="hint">← → keys to move · "All slides on one page" to read or print everything</p>
+</div>
+
+<script>
+  const slides = [...document.querySelectorAll('.slide')];
+  const dots = document.getElementById('dots');
+  const counter = document.getElementById('counter');
+  let i = 0;
+  slides.forEach((s, n) => {
+    const b = document.createElement('button');
+    b.setAttribute('aria-label', 'Go to ' + s.getAttribute('aria-label'));
+    b.onclick = () => go(n);
+    dots.appendChild(b);
+  });
+  function go(n) {
+    i = Math.max(0, Math.min(slides.length - 1, n));
+    slides.forEach((s, k) => s.classList.toggle('active', k === i));
+    [...dots.children].forEach((d, k) => d.setAttribute('aria-current', k === i ? 'true' : 'false'));
+    counter.textContent = (i + 1) + ' / ' + slides.length;
+  }
+  document.getElementById('prev').onclick = () => go(i - 1);
+  document.getElementById('next').onclick = () => go(i + 1);
+  const mode = document.getElementById('mode');
+  function setAll(on) {
+    document.body.classList.toggle('all', on);
+    mode.setAttribute('aria-pressed', on);
+    mode.textContent = on ? 'Slide view' : 'All slides on one page';
+  }
+  mode.onclick = () => setAll(!document.body.classList.contains('all'));
+  document.addEventListener('keydown', e => {
+    if (document.body.classList.contains('all')) return;
+    if (e.key === 'ArrowRight' || e.key === 'PageDown') go(i + 1);
+    if (e.key === 'ArrowLeft' || e.key === 'PageUp') go(i - 1);
+  });
+  if (location.hash === '#all' || matchMedia('(max-width: 760px)').matches) setAll(true);
+  go(0);
+</script>
+</body>
+</html>

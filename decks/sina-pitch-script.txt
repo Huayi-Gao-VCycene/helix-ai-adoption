@@ -1,0 +1,48 @@
+Braille Bridge (working name): 5-minute practice pitch script
+Sina Ghorbani · EWIL Fall 2026
+About 614 words, roughly 4.7 minutes at about 130 words a minute.
+Items marked TO VALIDATE are guesses to test, not facts.
+
+SLIDE 1 of 10: Opening  (0:00 to 0:31)
+On screen: Learning Braille shouldn't depend on finding a teacher
+Say: Imagine losing your sight as an adult. Your phone can read to you. But reading on your own, with your fingers, means learning Braille. And finding someone to teach you is not easy. My name is Sina Ghorbani. I study Behavioural Psychology at Seneca, and I've been blind since early childhood. I'm building Braille Bridge, an interactive way to learn Braille, a bit like Duolingo, but for Braille.
+
+SLIDE 2 of 10: The Problem  (0:31 to 0:59)
+On screen: Braille learning waits on teachers, and teachers are limited
+To validate: How many Braille teachers are there, and how long do learners wait?
+Say: Here's the problem. Learning Braille usually depends on a teacher. From what I've seen, Braille teachers in Canada are limited. That leaves people waiting: adults who lose their sight later in life and have to start over, and blind students who want more practice. I still need to measure this properly: how many teachers there are, and how long people wait.
+
+SLIDE 3 of 10: Solution  (0:59 to 1:32)
+On screen: Short lessons on a refreshable Braille display
+Say: Braille Bridge connects a refreshable Braille display to a tablet. A refreshable Braille display is a device with small pins that rise and fall to form Braille under your fingers. The app gives you short, game-like lessons, one skill at a time, and you practise by touch at your own pace. I've built early prototype experiments with a no-code tool called Base44. They partly work. They're experiments, not a product yet.
+
+SLIDE 4 of 10: First Customer  (1:32 to 2:00)
+On screen: Start in a niche where I have an edge
+To validate: Which niche comes first?
+Say: I won't compete head-on with expert Braille teachers. I'll start in a niche where my own background helps. One option is Braille for blind music learners, because music is my training. The other is newly blind adults, who have the most urgent need. I'm testing which one comes first. Later, the same platform can serve students, teachers, educational assistants and schools.
+
+SLIDE 5 of 10: Alternatives  (2:00 to 2:27)
+On screen: Teachers are partners, not competitors
+To validate: Which Braille-learning tools exist, and where do they fall short?
+Say: Today, people mostly learn Braille from trained teachers, at schools and through blind organizations. These experts are not my competition. They're who I want to work with. Braille Bridge is for practice between lessons, and for people who can't get a teacher yet. I still need to map which Braille-learning tools already exist, and where they fall short.
+
+SLIDE 6 of 10: Business Model  (2:27 to 2:59)
+On screen: Free to start, with discounted tutors for subscribers
+To validate: Business or nonprofit, funded by government support or school contracts?
+Say: The model I'm exploring is free to start, so anyone can learn the basics. A subscription unlocks more, and subscribers get discounted sessions with real Braille tutors, so the app and teachers work together. There's also an open question I haven't decided: whether this should be a nonprofit, funded by government support or school contracts. The key thing I need to learn is who pays: learners, schools, or agencies.
+
+SLIDE 7 of 10: Progress  (2:59 to 3:30)
+On screen: From a music community to Braille learning
+Say: Here's my journey this term. I started with Music with Sam, a virtual, accessible music community for blind and visually impaired people. Then the idea moved toward a bigger need: learning Braille itself. Now I'm reaching out to Seneca's accessibility and counselling departments, CNIB, W. Ross Macdonald School, which is Ontario's school for blind students, public schools, and blind communities, to learn what learners and teachers actually need.
+
+SLIDE 8 of 10: Why Me  (3:30 to 3:56)
+On screen: I know these barriers first-hand
+Say: Why me? I know these barriers first-hand, not from research. I trained at the Tehran Conservatory. Piano is my main instrument, and at eighteen I played trombone in the Pars Orchestra. And I study how people learn and build habits. I'm also looking for a business-development co-founder, because this needs someone who loves partnerships and sales.
+
+SLIDE 9 of 10: Next 90 Days  (3:56 to 4:20)
+On screen: Pick the niche, then make one lesson work
+Say: In the next ninety days, I have four goals. Interview learners, teachers and schools, and choose my first niche. Get one lesson working end to end on a real Braille display. Test it with a small group of learners. And decide who pays, and whether this becomes a business or a nonprofit.
+
+SLIDE 10 of 10: The Ask  (4:20 to 4:43)
+On screen: Help me connect learners and teachers
+Say: So here is my ask. Introductions to Braille teachers and schools who will tell me honestly what's missing. Learners who own a refreshable Braille display and want to test early lessons. And a business-development co-founder who cares about accessibility. Braille Bridge: learning Braille, one touch at a time. Thank you.
